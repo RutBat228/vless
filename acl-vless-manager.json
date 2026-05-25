@@ -1,0 +1,18 @@
+{
+	"luci-app-vless-manager": {
+		"description": "Grant access to VLESS Manager",
+		"read": {
+			"cgi-io": [ "exec" ],
+			"file": {
+				"/etc/sing-box/inbound.json": [ "read" ],
+				"/etc/sing-box/users.json": [ "read" ]
+			}
+		},
+		"write": {
+			"file": {
+				"/etc/sing-box/inbound.json": [ "write" ],
+				"/etc/sing-box/users.json": [ "write" ]
+			}
+		}
+	}
+}

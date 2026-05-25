@@ -1,0 +1,119 @@
+{
+  "experimental": {
+    "clash_api": {
+      "external_controller": "127.0.0.1:9090"
+    }
+  },
+  "inbounds": [
+    {
+      "type": "vless",
+      "tag": "vless-in",
+      "listen": "0.0.0.0",
+      "listen_port": 8443,
+      "sniff": true,
+      "sniff_override_destination": true,
+      "users": [
+        {
+          "uuid": "e62c8230-01d7-466e-aa5e-99dd68c1bbd0",
+          "flow": "xtls-rprx-vision"
+        },
+        {
+          "uuid": "df4d8bc2-537b-4560-8f1c-40d997b31c4e",
+          "flow": "xtls-rprx-vision"
+        },
+        {
+          "uuid": "d7a77564-92e2-4796-9799-c66a1ebe99f1",
+          "flow": "xtls-rprx-vision"
+        },
+        {
+          "uuid": "b970fe4c-9527-45d6-ab5d-d0693486b3fe",
+          "flow": "xtls-rprx-vision"
+        },
+        {
+          "uuid": "a5faa2e4-8f52-4a2d-9f59-b695d648ac8e",
+          "flow": "xtls-rprx-vision"
+        },
+        {
+          "uuid": "3c3847e8-31b9-4c00-b7be-5992c0a858dc",
+          "flow": "xtls-rprx-vision"
+        },
+        {
+          "uuid": "534a9c9e-8c92-4ed0-8259-0148566a5a90",
+          "flow": "xtls-rprx-vision"
+        },
+        {
+          "uuid": "cee34c89-8c26-451c-b955-9c905a41e2b0",
+          "flow": "xtls-rprx-vision"
+        },
+        {
+          "uuid": "f9c83065-c049-410c-a186-22a90fe13eee",
+          "flow": "xtls-rprx-vision"
+        },
+        {
+          "uuid": "0ca2644a-83d3-433a-be8a-04ee33538624",
+          "flow": "xtls-rprx-vision"
+        },
+        {
+          "uuid": "24f70e69-0e71-4af7-8ffe-e38a3b4af18f",
+          "flow": "xtls-rprx-vision"
+        },
+        {
+          "uuid": "d54ddeea-070f-4c6b-9f5d-30bf4ec107ce",
+          "flow": "xtls-rprx-vision"
+        },
+        {
+          "uuid": "9ef17a3a-2290-4bd1-b7c9-3f18176e0b82",
+          "flow": "xtls-rprx-vision"
+        },
+        {
+          "uuid": "3a4df6fa-b95a-464a-8702-281200bd679a",
+          "flow": "xtls-rprx-vision"
+        },
+        {
+          "uuid": "9f6678f3-0631-4748-8369-bc1dee993b38",
+          "flow": "xtls-rprx-vision"
+        },
+        {
+          "uuid": "8f6fd180-945c-4d74-a9ad-c2a505355f37",
+          "flow": "xtls-rprx-vision"
+        }
+      ],
+      "tls": {
+        "enabled": true,
+        "server_name": "www.vk.com",
+        "reality": {
+          "enabled": true,
+          "handshake": {
+            "server": "www.vk.com",
+            "server_port": 443
+          },
+          "private_key": "MNE7uqbirtQJr3bZb-reVfeA6ALScZUSEt5MgP0k7HU",
+          "short_id": [
+            "12345678"
+          ]
+        }
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "direct",
+      "tag": "direct"
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "port": 53,
+        "action": "route",
+        "outbound": "direct",
+        "override_address": "127.0.0.1",
+        "override_port": 53
+      },
+      {
+        "inbound": "vless-in",
+        "outbound": "direct"
+      }
+    ]
+  }
+}

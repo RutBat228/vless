@@ -1,0 +1,12 @@
+{
+	"admin/vpn/vless-manager": {
+		"title": "VLESS Управление",
+		"action": {
+			"type": "view",
+			"path": "vless-manager"
+		},
+		"depends": {
+			"acl": [ "luci-app-vless-manager" ]
+		}
+	}
+}
